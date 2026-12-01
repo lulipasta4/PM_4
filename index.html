@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lịch hậu kỳ</title>
-<link rel="manifest" href="/manifest.json">
+<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#7E7639">
-<link rel="icon" href="/icon-192.png">
-<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F4EEE6;--surface:#FBF8F2;--soft:#EBE2D3;--ink:#443B1C;--muted:#7A6E52;--line:#DDD2BE;--accent:#7E7639;--on-accent:#fff;--amber:#C5953E;--red:#B8432F;
@@ -99,7 +99,7 @@ textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--surface);
 <body>
 <div id="splash" aria-hidden="true"><div class="spt" id="spMonth"></div></div>
 <div class="wrap">
-<h1><img class="logo" src="/logo.jpg" alt="">Lịch hậu kỳ</h1>
+<h1><img class="logo" src="logo.jpg" alt="">Lịch hậu kỳ</h1>
 <p class="sub">Bấm vào thẻ dự án để ẩn hoặc hiện trên lịch. Bấm giữ thẻ dự án để đổi tên, màu, biểu tượng hoặc xóa.</p>
 <div class="pjs" id="pjs"></div>
 <nav role="tablist">
@@ -157,7 +157,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const col=pid=>{const i=S.projects.findIndex(p=>p.id===pid),p=S.projects[i]||{};return p.color||PALETTE[(p.ci??i)%PALETTE.length]};
 const ico=p=>{if(p.icon)return p.icon;const i=Math.max(0,S.projects.findIndex(x=>x.id===p.id));return pad((i*7)%NI+1)};
 const isImg=v=>/^\d\d$/.test(v);
-const icoH=v=>isImg(v)?`<img src="/icons/${v}.jpg" alt="">`:v;
+const icoH=v=>isImg(v)?`<img src="icons/${v}.jpg" alt="">`:v;
 const dotH=(p,big)=>{const v=ico(p);return `<span class="dot${big?" big":""}${isImg(v)?" im":""}" style="--c:${col(p.id)}">${icoH(v)}</span>`};
 const pname=p=>p.name.trim()||"Chưa đặt tên";
 const fmt=i=>i?i.split("-").reverse().join("/"):"";
@@ -307,9 +307,9 @@ render();
 (function(){const m=pad(new Date().getMonth()+1),sp=$("splash"),ex=["jpg","jpeg","png","webp","gif"];let st=false;
  $("spMonth").textContent="Tháng "+(+m);
  const go=()=>{if(st)return;st=true;setTimeout(()=>sp.classList.add("out"),2000);setTimeout(()=>sp.remove(),2600)};
- (function tr(i){if(i>=ex.length){go();return}const im=new Image(),u="/wallpaper/"+m+"."+ex[i];im.onload=()=>{sp.style.backgroundImage="url("+u+")";sp.classList.add("has");go()};im.onerror=()=>tr(i+1);im.src=u})(0);
+ (function tr(i){if(i>=ex.length){go();return}const im=new Image(),u="wallpaper/"+m+"."+ex[i];im.onload=()=>{sp.style.backgroundImage="url("+u+")";sp.classList.add("has");go()};im.onerror=()=>tr(i+1);im.src=u})(0);
  setTimeout(go,4000)})();
-if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
+if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
 </body>
 </html>
