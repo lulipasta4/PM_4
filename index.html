@@ -24,7 +24,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 input,select{font-size:15px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 11px;min-width:0}
 .btn{background:var(--accent);color:var(--on-accent);border:0;border-radius:999px;padding:9px 18px;font:700 14px inherit;font-family:inherit;cursor:pointer}
 .ghost{background:var(--surface);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:4px 12px;cursor:pointer;font:500 13px inherit;font-family:inherit}
-.ghost:hover{color:var(--red);border-color:var(--red)}.ghost.ok{color:var(--accent-ink);border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}.ghost.ok:hover{color:var(--accent-ink);border-color:var(--accent)}
+.ghost:hover{color:var(--red);border-color:var(--red)}.ghost.ok{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}.ghost.ok:hover{color:var(--accent);border-color:var(--accent)}
 [data-lp]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .dot{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:var(--c);font-size:12px;line-height:1;box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px color-mix(in srgb,var(--c) 38%,transparent)}
 .dot.big{width:40px;height:40px;font-size:21px}
@@ -35,9 +35,9 @@ input,select{font-size:15px;color:var(--ink);background:var(--surface);border:1p
 @media(max-width:600px){.pjs{gap:8px}.pj{padding:9px;border-radius:14px}.pj small{font-size:11.5px}.pj .dot{width:18px;height:18px;font-size:10px}}
 nav{display:flex;gap:4px;margin:20px 0 16px;background:var(--soft);padding:4px;border-radius:999px}
 nav button{flex:1;background:none;border:0;padding:9px 10px;font:700 14px inherit;font-family:inherit;color:var(--muted);cursor:pointer;border-radius:999px;white-space:nowrap}
-nav button[aria-selected=true]{background:var(--accent);color:var(--on-accent);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+nav button[aria-selected=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .panel{display:none}.panel.on{display:block}
-.calhead{display:flex;align-items:center;gap:8px;margin-bottom:12px}.calhead h2{margin:0;font-size:21px;flex:1;letter-spacing:-.01em;color:var(--accent-ink)}
+.calhead{display:flex;align-items:center;gap:8px;margin-bottom:12px}.calhead h2{margin:0;font-size:21px;flex:1;letter-spacing:-.01em}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
 .dow{font-size:12.5px;font-weight:700;color:var(--muted);text-align:center;padding:4px 0}
 .day{background:var(--surface);border:1px solid var(--line);border-radius:12px;min-height:96px;padding:6px;text-align:left;cursor:pointer;font:inherit;color:inherit;display:flex;flex-direction:column;gap:5px;min-width:0}
@@ -88,44 +88,49 @@ nav button[aria-selected=true]{background:var(--accent);color:var(--on-accent);b
 textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 11px;min-width:0;resize:vertical}
 .add textarea{flex:1 1 100%}
 @media(max-width:480px){.grid{grid-template-columns:72px 1fr}.stc{width:44px}.tk{gap:8px;padding:10px}}
-#splash{position:fixed;inset:0;z-index:100;background:linear-gradient(160deg,var(--sp1,#7E7639),var(--sp2,#443B1C)) center/cover no-repeat;display:flex;align-items:flex-end;justify-content:center;padding:48px 24px;color:#fff;transition:opacity .45s}
+#splash{position:fixed;inset:0;z-index:100;background:linear-gradient(160deg,#7E7639,#443B1C) center/cover no-repeat;display:flex;align-items:flex-end;justify-content:center;padding:48px 24px;color:#fff;transition:opacity .45s}
 #splash.out{opacity:0;pointer-events:none}#splash.has .spt{display:none}.spt{font-size:34px;font-weight:800;letter-spacing:-.02em}
 .logo{width:44px;height:44px;border-radius:12px;vertical-align:-11px;margin-right:12px}
 .dot.im{background:var(--surface);box-shadow:0 0 0 2px var(--c)}.dot img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 .dot.big.im{box-shadow:0 0 0 3px var(--c)}.sw.ic{padding:0;overflow:hidden}.sw.ic img{width:100%;height:100%;object-fit:cover;display:block}
 @media(max-width:600px){.dot.im{box-shadow:0 0 0 1.5px var(--c)}.logo{width:38px;height:38px;vertical-align:-9px}}
-body{transition:background-color .4s,color .4s;border-top:6px solid var(--accent)}
-.hd{display:flex;align-items:center;justify-content:space-between;gap:10px}.ghost.gear{font-size:18px;padding:4px 11px;line-height:1.3}
-.t-mix{border-radius:99px;padding:0 5px}.t-gmix{background:color-mix(in srgb,var(--c) 30%,var(--surface));color:var(--ink);border:1.5px solid var(--c);border-radius:99px;padding:0 5px}
-.t-dir{background:var(--surface);color:var(--ink);border:3px double var(--c)}.t-ott{border-radius:3px;font-size:8px;letter-spacing:-.3px;padding:0 3px;box-shadow:inset 0 0 0 1.5px var(--surface)}
-.lb.dim,.vl.dim{opacity:.5;font-size:12px;font-weight:500}.vl.tt{font-weight:500}.vl b{font-weight:800}
-.rt{flex:1 1 100%}.rtb{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:4px;align-items:center}
-.rtb button{min-width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;padding:0 6px}
-.rtb .cs{width:24px;min-width:24px;height:24px;padding:0;border-radius:50%;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--line)}
-.rte{min-height:58px;max-height:240px;overflow:auto;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 11px;outline:0;overflow-wrap:anywhere}
-.rte:focus{border-color:var(--accent)}.rte:empty:before{content:attr(data-ph);color:var(--muted);opacity:.7}
-.dp{font:inherit;font-size:15px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;min-width:98px;text-align:center}.dp.ph{color:var(--muted)}
-#dpBg{z-index:70}.dpg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.dph{display:flex;align-items:center;gap:6px;margin-bottom:10px}.dph b{flex:1;text-align:center}
-.dpd{aspect-ratio:1;border:0;border-radius:10px;background:var(--soft);color:var(--ink);font:600 14px inherit;font-family:inherit;cursor:pointer;padding:0}.dpd.td{outline:2px solid var(--accent)}.dpd.on{background:var(--accent);color:var(--on-accent)}
-.sheet select{width:100%}
+nav{overflow-x:auto}
+.sct{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.scs{background:var(--surface);width:100%;max-width:720px;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));max-height:90vh;overflow:auto}
+@media(min-width:600px){.scs{border-radius:22px}}
+.scs h3{margin:0 0 12px}.scs h4{margin:18px 0 8px}.scs textarea{width:100%;margin:6px 0}
+.err{background:color-mix(in srgb,var(--red) 12%,var(--surface));color:var(--red);border-radius:10px;padding:8px 12px;margin:10px 0;font-size:14px;font-weight:600}.err:empty{display:none}
+.red{color:var(--red);font-weight:800}.ok{color:var(--accent)}
+#uQ,[id^="uB_"]{color:var(--red);font-weight:800}
+.chk{display:flex;gap:8px;align-items:center;margin:4px 0;font-size:14px;flex-wrap:wrap}
+.bc{background:var(--surface);border-radius:18px;box-shadow:var(--sh);padding:14px;margin-bottom:12px}
+.bh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.bt{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;font-size:16px}.bt b{font-size:18px}
+.chs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.chp{background:color-mix(in srgb,var(--c) 14%,var(--surface));border:1px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:999px;padding:2px 10px;font-size:13px}
+.cnts{display:flex;gap:10px;flex-wrap:wrap}.cn{background:var(--accent);color:var(--on-accent);border-radius:12px;padding:6px 14px;font-size:13px;font-weight:700}.cn b{font-size:17px;margin-left:6px}.cn.mt{background:var(--amber);color:#2b2208}
+.dd{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.dt{margin-bottom:12px}.dt h4{margin:0 0 6px;font-size:16px}.dbr{background:var(--soft);border-radius:12px;padding:8px 12px;margin-bottom:6px}.bn{font-weight:800;margin-bottom:2px}
+.sr{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;padding:2px 0}.sr.z{opacity:.45}.sn{font-size:12.5px;font-weight:800;color:var(--c);min-width:78px}
+.sd{flex-basis:100%;margin:0 0 4px 86px;font-size:13.5px;color:var(--muted);overflow-wrap:anywhere}.sd code{color:var(--ink);font-weight:700}
+.brc{display:inline-flex;gap:3px;align-items:center}
+@media(max-width:480px){.sd{margin-left:0}.sn{min-width:70px}}
 </style>
 </head>
 <body>
 <div id="splash" aria-hidden="true"><div class="spt" id="spMonth"></div></div>
 <div class="wrap">
-<div class="hd"><h1><img class="logo" src="logo.jpg" alt="">Lịch hậu kỳ</h1><button class="ghost gear" aria-label="Cài đặt" onclick="openSet()">⚙</button></div>
+<h1><img class="logo" src="logo.jpg" alt="">Lịch hậu kỳ</h1>
 <p class="sub">Bấm vào thẻ dự án để ẩn hoặc hiện trên lịch. Bấm giữ thẻ dự án để đổi tên, màu, biểu tượng hoặc xóa.</p>
 <div class="pjs" id="pjs"></div>
 <nav role="tablist">
  <button role="tab" aria-selected="true" data-t="calp">Lịch tháng</button>
  <button role="tab" aria-selected="false" data-t="tasks">Theo dự án</button>
+ <button role="tab" aria-selected="false" data-t="scp">Shot Counting</button>
  <button role="tab" aria-selected="false" data-t="archp">Lưu trữ</button>
 </nav>
 <section class="panel on" id="calp">
  <div class="calhead"><button class="ghost" onclick="calGo(-1)">‹</button><h2 id="calTitle"></h2><button class="ghost" onclick="calToday()">Hôm nay</button><button class="ghost" onclick="calGo(1)">›</button></div>
  <div class="cal" id="cal"></div>
  <div class="legend">
-  <span><i class="t t-jong" style="--c:#6A767B">종</i>종편</span><span><i class="t t-mix" style="--c:#6A767B">믹</i>믹싱</span><span><i class="t t-gmix" style="--c:#6A767B">가</i>가믹싱</span><span><i class="t t-dir" style="--c:#6A767B">감</i>감독 컨펌</span><span><i class="t t-ott" style="--c:#6A767B">OTT</i>OTT 컨펌</span><span><i class="t t-nap" style="--c:#6A767B">납</i>납품</span><span><i class="t t-check" style="--c:#6A767B">체</i>체크</span><span><i class="t t-nap red" style="--c:#6A767B">납</i>일정 동일</span>
+  <span><i class="t t-jong" style="--c:#6A767B">종</i>종편</span><span><i class="t t-nap" style="--c:#6A767B">납</i>납품</span><span><i class="t t-check" style="--c:#6A767B">체</i>체크</span><span><i class="t t-nap red" style="--c:#6A767B">납</i>일정 동일</span>
  </div>
  <div class="detail" id="detail"></div>
 </section>
@@ -134,6 +139,7 @@ body{transition:background-color .4s,color .4s;border-top:6px solid var(--accent
  <div class="cols" id="cols"></div>
  <div id="proj" hidden></div>
 </section>
+<section class="panel" id="scp"><div id="sc"></div></section>
 <section class="panel" id="archp">
  <p class="sub" style="margin-top:0">Dự án đã xong không hiện trên lịch. Khôi phục để đưa về lại đang làm.</p>
  <div class="cols" id="arch"></div>
@@ -148,66 +154,37 @@ body{transition:background-color .4s,color .4s;border-top:6px solid var(--accent
  <div class="acts"><button class="ghost" onclick="shArchive()">Chuyển vào lưu trữ</button><button class="ghost" id="shDel" onclick="shDelete()">Xóa dự án</button><button class="btn" onclick="closeSheet()">Xong</button></div>
 </div></div>
 
-<div class="bg" id="dpBg" hidden onclick="if(event.target===this)dpClose()"><div class="sheet" role="dialog" aria-label="Chọn ngày">
- <div class="dph"><button class="ghost" onclick="dpNav(-12)" aria-label="Năm trước">«</button><button class="ghost" onclick="dpNav(-1)" aria-label="Tháng trước">‹</button><b id="dpT"></b><button class="ghost" onclick="dpNav(1)" aria-label="Tháng sau">›</button><button class="ghost" onclick="dpNav(12)" aria-label="Năm sau">»</button></div>
- <div class="dpg" id="dpG"></div>
- <div class="acts"><button class="ghost" onclick="dpPick('')">Xóa ngày</button><button class="ghost" onclick="dpPick(ymd(new Date()))">Hôm nay</button><button class="btn" onclick="dpClose()">Đóng</button></div>
-</div></div>
-<div class="bg" id="setBg" hidden onclick="if(event.target===this)this.hidden=true"><div class="sheet" role="dialog" aria-label="Cài đặt"><h3>Cài đặt</h3>
- <div class="lbl">Chế độ sáng / tối</div><select id="stScheme" onchange="setCfg('scheme',this.value)"><option value="auto">Theo thiết bị</option><option value="light">Sáng</option><option value="dark">Tối</option></select>
- <div class="lbl">Màu giao diện theo</div><select id="stFollow" onchange="setCfg('follow',this.value)"><option value="view">Tháng đang xem trên lịch</option><option value="now">Tháng hiện tại</option></select>
- <div class="lbl">Sao lưu dữ liệu</div><div class="acts" style="margin-top:0;justify-content:flex-start"><button class="ghost" onclick="exportData()">Xuất file sao lưu</button><button class="ghost" onclick="$('impF').click()">Nhập từ file</button><input type="file" id="impF" accept=".json,application/json" hidden onchange="importData(this)"></div>
- <p class="sub" style="margin:10px 0 0;font-size:12.5px">Dữ liệu chỉ lưu trong trình duyệt của máy này. Nên xuất file sao lưu định kỳ, nhất là trước khi xóa dữ liệu trình duyệt hoặc đổi máy.</p>
- <div class="acts"><button class="ghost" onclick="$('setBg').hidden=true;showSplash()">Xem lại ảnh mở đầu</button><button class="btn" onclick="$('setBg').hidden=true">Xong</button></div>
-</div></div>
-
+<div class="bg" id="scm" hidden onclick="if(event.target===this)scClose()"><div class="scs" id="scmb" role="dialog" aria-label="Shot Counting"></div></div>
 <script>
 const KEY="film-multi-v1";
 const PALETTE=["#5E8A5A","#C5953E","#8D5C2F","#7E7639","#5B7C8D","#8A5A7A","#6F8F72","#B07A3A","#5E3721","#7A8794"];
 const NI=30,pad=n=>String(n).padStart(2,"0"),ICONS=Array.from({length:NI},(_,i)=>pad(i+1));
 const STAGES=["Dựng","Chỉnh màu","Âm thanh","Đồ họa / VFX","Sửa theo góp ý","Xuất và giao"];
-const KO=["jong","mix","gmix","dir","ott","nap","check"];
-const MS={jong:"종편",mix:"믹싱",gmix:"가믹싱",dir:"감독 컨펌",ott:"OTT 컨펌",nap:"납품 (마감일)",check:"체크"},TL={jong:"종",mix:"믹",gmix:"가",dir:"감",ott:"OTT",nap:"납",check:"체"};
-const PAL=["#4C7254","#E79897","#A76E7D","#768E78","#7DA8BF","#AB8424","#2A7387","#6E5982","#632223","#211D2B","#B7D4E6","#1A2F61"];
-const WALL={1:["01-1.jpg","01-2.jpg"],2:["02-1.gif","02-2.jpg"],3:["03-1.gif","03-2.jpg"],4:["04-1.jpg","04-2.jpg"],5:["05-1.gif","05-2.jpg"],6:["06-1.jpg","06-2.jpg"],7:["07-1.jpg","07-2.jpg"],8:["08-1.jpg","08-2.jpg"],9:["09-1.gif","09-2.jpg"],10:["10-1.jpg","10-2.jpg"],11:["11-1.jpg","11-2.jpg","11-3.jpg"],12:["12-1.jpg","12-2.jpg"]};
-const VW=["Chủ nhật","Thứ hai","Thứ ba","Thứ tư","Thứ năm","Thứ sáu","Thứ bảy"],VS=["T2","T3","T4","T5","T6","T7","CN"];
+const MS={jong:"종편",nap:"납품 (마감일)",check:"체크"},TL={jong:"종",nap:"납",check:"체"};
 let S={projects:[{id:"p0",name:"Dự án 1"},{id:"p1",name:"Dự án 2"},{id:"p2",name:"Dự án 3"}],tasks:[],hide:[]};
 try{const r=localStorage.getItem(KEY);
  if(r)S=Object.assign(S,JSON.parse(r));
  else{const o=localStorage.getItem("film-project-v1");if(o){const j=JSON.parse(o);
   S.tasks=(j.tasks||[]).map(t=>({id:t.id,pid:"p0",t:t.t,stage:t.phase,due:t.due||"",note:t.note||"",st:t.st}));
   if(j.title&&j.title!=="Tên phim của bạn")S.projects[0].name=j.title}}}catch(e){}
-S.cfg=Object.assign({scheme:"auto",follow:"view"},S.cfg||{});
 let mig=false;
-S.projects.forEach(p=>{p.ms=(p.ms||[]).map(m=>({id:m.id,k:m.k==="shot"?"nap":m.k,d:m.d||"",t:m.t!==undefined?m.t:(m.n||""),n:m.t!==undefined?(m.n||""):"",st:m.st==="done"?"done":"doing",rec:m.rec||"",kr:m.kr||"",sub:m.sub||"extra",fb:m.fb||""}))});
+S.projects.forEach(p=>{p.ms=(p.ms||[]).map(m=>({id:m.id,k:m.k==="shot"?"nap":m.k,d:m.d||"",t:m.t!==undefined?m.t:(m.n||""),n:m.t!==undefined?(m.n||""):"",st:m.st==="done"?"done":"doing",rec:m.rec||"",kr:m.kr||""}))});
 (S.tasks||[]).forEach(t=>{const p=S.projects.find(x=>x.id===t.pid);if(p){p.ms.push({id:t.id,k:"check",d:t.due||"",t:t.t||"",n:t.note||"",st:t.st==="done"?"done":"doing",rec:"",kr:""});mig=true}});S.tasks=[];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 if(mig)save();
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-/* văn bản định dạng: chỉ giữ b, i, u, màu chữ, xuống dòng */
-function cleanNode(n){let o="";n.childNodes.forEach(c=>{
- if(c.nodeType===3){o+=esc(c.nodeValue);return}if(c.nodeType!==1)return;
- const t=c.tagName;if(t==="BR"){o+="<br>";return}
- let x=cleanNode(c);if(t==="DIV"||t==="P"){o+=(o&&!o.endsWith("<br>")?"<br>":"")+x;return}
- const st=c.style||{},b=t==="B"||t==="STRONG"||st.fontWeight==="bold"||+st.fontWeight>=600,i=t==="I"||t==="EM"||st.fontStyle==="italic",
-  u=t==="U"||String(st.textDecorationLine||st.textDecoration||"").includes("underline"),k=st.color||(t==="FONT"&&c.getAttribute("color"))||"";
- if(/^(#[0-9a-f]{3,8}|rgba?\([\d\s,.]+\))$/i.test(k))x=`<span style="color:${k}">${x}</span>`;
- if(u)x=`<u>${x}</u>`;if(i)x=`<i>${x}</i>`;if(b)x=`<b>${x}</b>`;o+=x});return o}
-const cleanHtml=h=>cleanNode(new DOMParser().parseFromString(h,"text/html").body).replace(/(<br>)+$/,"");
-const getRich=id=>cleanNode($(id)).replace(/(<br>)+$/,"").replace(/^(<br>)+/,"");
-if(S.fmt!==2){const toH=x=>esc(x||"").replace(/\n/g,"<br>");S.projects.forEach(p=>(p.ms||[]).forEach(m=>{m.t=toH(m.t);m.n=toH(m.n)}));S.fmt=2;save()}
 const col=pid=>{const i=S.projects.findIndex(p=>p.id===pid),p=S.projects[i]||{};return p.color||PALETTE[(p.ci??i)%PALETTE.length]};
 const ico=p=>{if(p.icon)return p.icon;const i=Math.max(0,S.projects.findIndex(x=>x.id===p.id));return pad((i*7)%NI+1)};
 const isImg=v=>/^\d\d$/.test(v);
 const icoH=v=>isImg(v)?`<img src="icons/${v}.jpg" alt="">`:v;
 const dotH=(p,big)=>{const v=ico(p);return `<span class="dot${big?" big":""}${isImg(v)?" im":""}" style="--c:${col(p.id)}">${icoH(v)}</span>`};
 const pname=p=>p.name.trim()||"Chưa đặt tên";
-const fmt=i=>i?i.split("-").reverse().map((x,k)=>k===2?x.slice(2):x).join("/"):"";
+const fmt=i=>i?i.split("-").reverse().join("/"):"";
 const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const addDays=(i,n)=>{const d=new Date(i+"T00:00");d.setDate(d.getDate()+n);return ymd(d)};
-const fmtW=i=>VW[new Date(i+"T00:00").getDay()]+", "+fmt(i);
+const fmtW=i=>new Date(i+"T00:00").toLocaleDateString("vi-VN",{weekday:"short",day:"2-digit",month:"2-digit",year:"numeric"});
 const act=()=>S.projects.filter(p=>p.st!=="done");
 const shown=p=>p.st!=="done"&&!S.hide.includes(p.id);
 const dn=i=>i.st==="done";
@@ -217,70 +194,46 @@ function showTab(t){document.querySelectorAll("nav button").forEach(x=>x.setAttr
  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id===t))}
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>showTab(b.dataset.t));
 
-/* mục */
-const LAB={jong:"종편",mix:"믹싱",gmix:"가믹싱",dir:"감독 컨펌",ott:"OTT 컨펌",check:"체크",nap:"납품"},SUBL={extra:"추가 컷",fb:"피드백 컷"};
+/* mục: 종편 / 체크 / 납품 */
+const LAB={jong:"종편",check:"체크",nap:"납품"};
 let editId=null;
-function itemsOf(p){return(p.ms||[]).map(m=>({id:m.id,k:m.k,d:m.d,t:m.t||"",note:m.n||"",st:m.st,rec:m.rec,kr:m.kr,sub:m.sub||"extra",fb:m.fb||"",red:m.k==="nap"&&!!m.kr&&m.kr===m.d&&m.st!=="done"}))}
+function itemsOf(p){return(p.ms||[]).map(m=>({id:m.id,k:m.k,d:m.d,t:m.t||"",note:m.n||"",st:m.st,rec:m.rec,kr:m.kr,red:m.k==="nap"&&!!m.kr&&m.kr===m.d&&m.st!=="done"}))}
 const byDone=(a,b)=>dn(a)-dn(b);
 const findM=(pid,id)=>S.projects.find(p=>p.id===pid).ms.find(x=>x.id===id);
-const lr=(l,v,c)=>`<div class="lb${c==="ty"?" ty":""}${c==="dim"?" dim":""}">${l}</div><div class="vl${c==="ty"?" tt":""}${c==="dim"?" dim":""}">${v}</div>`;
+const lr=(l,v,c)=>`<div class="lb ${c==="ty"?"ty":""}">${l}</div><div class="vl ${c==="tt"?"tt":""}">${v}</div>`;
 function row(it,pid){
  if(editId===it.id)return editHTML(it,pid);
- const d=dn(it),nap=it.k==="nap";
+ const d=dn(it);
  return `<div class="tk${d?" fin":""}${it.red?" red":""}" style="--c:${col(pid)}"><div class="stc"><button class="stb${d?" on":""}" aria-label="${d?"Done. Bấm để chuyển về Doing":"Doing. Bấm để chuyển sang Done"}" onclick="tog('${pid}','${it.id}')">${d?"✓":""}</button><span>${d?"Done":"Doing"}</span></div>
- <div class="tbody"><div class="grid">${lr(LAB[it.k],(nap?`<span class="tag" style="margin:0 6px 0 0">${SUBL[it.sub]}</span>`:"")+(it.t||"—"),"ty")}${lr("날짜",(fmt(it.d)||"—")+(it.red?' <span class="tag red">일정 동일</span>':""))}${it.note?lr("Note",it.note):""}`+
- (nap?(it.sub==="fb"?lr("FB date",fmt(it.fb)||"—","dim"):lr("입고 날짜",fmt(it.rec)||"—","dim"))+lr("한국 일정",fmt(it.kr)||"—","dim"):"")+
+ <div class="tbody"><div class="grid">${lr(LAB[it.k],it.t?esc(it.t):"—","ty").replace('<div class="vl ">','<div class="vl tt">')}${lr("날짜",(fmt(it.d)||"—")+(it.red?' <span class="tag red">일정 동일</span>':""))}`+
+ (it.k==="nap"?lr("입고 날짜",fmt(it.rec)||"—")+lr("한국 일정",fmt(it.kr)||"—"):"")+(it.note?lr("Note",esc(it.note)):"")+
  `</div><div class="tact"><button class="ghost" onclick="edit('${it.id}')">Sửa</button><button class="ghost" onclick="del('${pid}','${it.id}')">Xóa</button></div></div></div>`}
-
-/* chọn ngày dd/mm/yy tiếng Việt */
-const gv=id=>$(id).dataset.v||"";
-const dp=(id,v,after,px)=>`<button type="button" class="dp${v?"":" ph"}" id="${id}" data-v="${v||""}" data-after="${after||""}" data-px="${px||""}" onclick="dpOpen('${id}')">${v?fmt(v):"dd/mm/yy"}</button>`;
-let dpId=null,dpM=null;
-function dpPut(id,v){const b=$(id);if(!b)return;b.dataset.v=v||"";b.textContent=v?fmt(v):"dd/mm/yy";b.classList.toggle("ph",!v)}
-function dpOpen(id){dpId=id;const v=gv(id),d=v?new Date(v+"T00:00"):new Date();dpM=new Date(d.getFullYear(),d.getMonth(),1);$("dpBg").hidden=false;dpRender()}
-function dpClose(){$("dpBg").hidden=true;dpId=null}
-function dpNav(n){dpM=new Date(dpM.getFullYear(),dpM.getMonth()+n,1);dpRender()}
-function dpPick(v){const b=$(dpId),a=b.dataset.after,px=b.dataset.px;dpPut(dpId,v);dpClose();if(a&&window[a])window[a](px)}
-function dpRender(){const y=dpM.getFullYear(),m=dpM.getMonth(),off=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate(),v=gv(dpId),t=ymd(new Date());
- let h=VS.map(d=>`<div class="dow">${d}</div>`).join("")+"<span></span>".repeat(off);
- for(let i=1;i<=n;i++){const iso=y+"-"+pad(m+1)+"-"+pad(i);h+=`<button type="button" class="dpd${iso===v?" on":""}${iso===t?" td":""}" onclick="dpPick('${iso}')">${i}</button>`}
- $("dpT").textContent="Tháng "+(m+1)+" năm "+y;$("dpG").innerHTML=h}
-
-/* ô nhập có định dạng: in đậm, nghiêng, gạch chân, đổi màu */
-const RC=["#D64545","#E08A1E","#2E9E5B","#2F7BD9","#9B59B6","#8A6D3B"],NP='tabindex="-1" onmousedown="event.preventDefault()"';
-const rt=(id,h,ph)=>`<div class="rt"><div class="rtb"><button type="button" ${NP} onclick="fmtC('bold')" aria-label="In đậm"><b>B</b></button><button type="button" ${NP} onclick="fmtC('italic')" aria-label="In nghiêng"><i>I</i></button><button type="button" ${NP} onclick="fmtC('underline')" aria-label="Gạch chân"><u>U</u></button>`+
- RC.map(c=>`<button type="button" class="cs" ${NP} style="background:${c}" onclick="fmtC('foreColor','${c}')" aria-label="Màu chữ ${c}"></button>`).join("")+
- `<button type="button" ${NP} onclick="fmtC('removeFormat')" aria-label="Xóa định dạng">Tx</button></div><div class="rte" id="${id}" contenteditable="true" data-ph="${ph}">${h}</div></div>`;
-function fmtC(c,v){document.execCommand("styleWithCSS",false,true);document.execCommand(c,false,v||null)}
-document.addEventListener("paste",e=>{if(e.target.closest&&e.target.closest(".rte")){e.preventDefault();document.execCommand("insertText",false,(e.clipboardData||window.clipboardData).getData("text/plain"))}});
-document.addEventListener("input",e=>{const t=e.target;if(t.classList&&t.classList.contains("rte")&&(t.innerHTML==="<br>"))t.innerHTML=""});
-
-/* các trường riêng của 납품 */
-const kOpts=k=>KO.map(x=>`<option value="${x}"${k===x?" selected":""}>${MS[x]}</option>`).join("");
-const nxH=(px,it)=>`<span class="nx" id="${px}X" ${it.k==="nap"?"":"hidden"}><label>Loại <select id="${px}U" onchange="fk('${px}')"><option value="extra"${it.sub==="fb"?"":" selected"}>추가 컷</option><option value="fb"${it.sub==="fb"?" selected":""}>피드백 컷</option></select></label>
- <label id="${px}Lr" ${it.sub==="fb"?"hidden":""}>입고 날짜 ${dp(px+"R",it.rec)}</label><label id="${px}Lf" ${it.sub==="fb"?"":"hidden"}>FB date ${dp(px+"F",it.fb)}</label><label>한국 일정 ${dp(px+"H",it.kr)}</label></span>`;
 function editHTML(it,pid){
- return `<div class="tk edit" style="--c:${col(pid)}"><div class="tbody"><div class="add" style="margin:0"><select id="eK" aria-label="Loại" onchange="fk('e')">${kOpts(it.k)}</select>${dp("eD",it.d,"fd","e")}
- <select id="eS" aria-label="Trạng thái"><option value="doing"${it.st!=="done"?" selected":""}>Doing</option><option value="done"${it.st==="done"?" selected":""}>Done</option></select>
- ${rt("eT",it.t,"Nội dung")}${rt("eN",it.note,"Note")}${nxH("e",it)}
+ return `<div class="tk edit" style="--c:${col(pid)}"><div class="tbody"><div class="add" style="margin:0"><select id="eK" aria-label="Loại" onchange="ek()">${["jong","check","nap"].map(k=>`<option value="${k}"${it.k===k?" selected":""}>${MS[k]}</option>`).join("")}</select>
+ <input type="date" id="eD" value="${it.d}" aria-label="Ngày"><select id="eS" aria-label="Trạng thái"><option value="doing"${it.st!=="done"?" selected":""}>Doing</option><option value="done"${it.st==="done"?" selected":""}>Done</option></select>
+ <textarea id="eT" rows="2" placeholder="Nội dung" aria-label="Nội dung">${esc(it.t)}</textarea><textarea id="eN" rows="2" placeholder="Note" aria-label="Note">${esc(it.note)}</textarea>
+ <span class="nx" id="eX" ${it.k==="nap"?"":"hidden"}><label>입고 날짜 <input type="date" id="eR" value="${it.rec||""}"></label><label>한국 일정 <input type="date" id="eH" value="${it.kr||""}"></label></span>
  <button class="btn" onclick="saveEdit('${pid}','${it.id}')">Lưu</button><button class="ghost" onclick="edit(null)">Hủy</button></div></div></div>`}
 function edit(id){editId=id;render()}
-function saveEdit(pid,id){const d=gv("eD");if(!d){$("eD").focus();return}const m=findM(pid,id);
- Object.assign(m,{k:$("eK").value,d,st:$("eS").value,t:getRich("eT"),n:getRich("eN"),sub:$("eU").value,rec:gv("eR"),fb:gv("eF"),kr:gv("eH")});editId=null;save();render()}
+function ek(){$("eX").hidden=$("eK").value!=="nap"}
+function saveEdit(pid,id){const d=$("eD").value;if(!d){$("eD").focus();return}const m=findM(pid,id);
+ Object.assign(m,{k:$("eK").value,d,st:$("eS").value,t:$("eT").value.trim(),n:$("eN").value.trim(),rec:$("eR").value,kr:$("eH").value});editId=null;save();render()}
 function tog(pid,id){const m=findM(pid,id);m.st=m.st==="done"?"doing":"done";save();render()}
 function del(pid,id){const q=S.projects.find(x=>x.id===pid);q.ms=q.ms.filter(x=>x.id!==id);if(editId===id)editId=null;save();render()}
 
 /* form thêm dùng chung */
 function formHTML(px,wp,wd){
- return `<div class="add"><select id="${px}K" aria-label="Loại" onchange="fk('${px}')">${kOpts("jong")}</select>`+
+ return `<div class="add"><select id="${px}K" aria-label="Loại" onchange="fk('${px}')"><option value="jong">종편</option><option value="check">체크</option><option value="nap">납품 (마감일)</option></select>`+
  (wp?`<select id="${px}P" aria-label="Dự án">${act().map(p=>`<option value="${p.id}">${esc(pname(p))}</option>`).join("")}</select>`:"")+
- (wd?dp(px+"D","","fd",px):"")+rt(px+"T","","Nội dung")+rt(px+"N","","Note")+nxH(px,{k:"jong",sub:"extra"})+
- `<button class="btn" onclick="sub('${px}')">Thêm</button></div>`}
-function fk(px){const nap=$(px+"K").value==="nap",fb=$(px+"U").value==="fb";$(px+"X").hidden=!nap;$(px+"Lr").hidden=fb;$(px+"Lf").hidden=!fb;fd(px)}
-function fd(px){if($(px+"K").value!=="nap")return;const d=px==="q"?sel:gv(px+"D");if(d&&!gv(px+"H"))dpPut(px+"H",addDays(d,2))}
-function sub(px){const k=$(px+"K").value,pid=px==="q"?$("qP").value:curP,d=px==="q"?sel:gv(px+"D"),nap=k==="nap";
+ (wd?`<input type="date" id="${px}D" aria-label="Ngày" onchange="fd('${px}')">`:"")+
+ `<textarea id="${px}T" rows="2" placeholder="Nội dung (Enter để xuống dòng)" aria-label="Nội dung"></textarea><textarea id="${px}N" rows="2" placeholder="Note" aria-label="Note"></textarea>
+ <span class="nx" id="${px}X" hidden><label>입고 날짜 <input type="date" id="${px}R"></label><label>한국 일정 <input type="date" id="${px}H"></label></span>
+ <button class="btn" onclick="sub('${px}')">Thêm</button></div>`}
+function fk(px){$(px+"X").hidden=$(px+"K").value!=="nap";fd(px)}
+function fd(px){if($(px+"K").value!=="nap")return;const d=px==="q"?sel:$(px+"D").value;if(d&&!$(px+"H").value)$(px+"H").value=addDays(d,2)}
+function sub(px){const k=$(px+"K").value,pid=px==="q"?$("qP").value:curP,d=px==="q"?sel:$(px+"D").value;
  if(!pid)return;if(!d){$(px+"D").focus();return}
- S.projects.find(x=>x.id===pid).ms.push({id:uid(),k,d,t:getRich(px+"T"),n:getRich(px+"N"),st:"doing",sub:$(px+"U").value,rec:nap?gv(px+"R"):"",fb:nap?gv(px+"F"):"",kr:nap?gv(px+"H"):""});
+ S.projects.find(x=>x.id===pid).ms.push({id:uid(),k,d,t:$(px+"T").value.trim(),n:$(px+"N").value.trim(),st:"doing",rec:k==="nap"?$(px+"R").value:"",kr:k==="nap"?$(px+"H").value:""});
  addOpen=false;save();render()}
 
 /* dự án */
@@ -306,7 +259,7 @@ function closeSheet(){$("sheet").hidden=true;shP=null;render()}
 function shArchive(){const p=S.projects.find(x=>x.id===shP);if(p)p.st="done";save();closeSheet()}
 function shDelete(){if(!shArmed){shArmed=true;fillSheet();return}
  S.tasks=S.tasks.filter(t=>t.pid!==shP);S.projects=S.projects.filter(p=>p.id!==shP);save();closeSheet()}
-addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!$("dpBg").hidden)dpClose();else if(!$("setBg").hidden)$("setBg").hidden=true;else if(!$("sheet").hidden)closeSheet()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("sheet").hidden)closeSheet()});
 let lpT=null,lpF=false,lpX=0,lpY=0;
 document.addEventListener("pointerdown",e=>{const el=e.target.closest("[data-lp]");if(!el)return;lpF=false;lpX=e.clientX;lpY=e.clientY;clearTimeout(lpT);
  lpT=setTimeout(()=>{lpF=true;if(navigator.vibrate)navigator.vibrate(15);openSheet(el.dataset.lp)},550)});
@@ -318,8 +271,8 @@ document.addEventListener("contextmenu",e=>{if(e.target.closest("[data-lp]"))e.p
 
 function renderPJ(){
  $("pjs").innerHTML=act().map(p=>{const its=itemsOf(p),d=its.filter(dn).length,red=its.some(i=>i.red),
-  up=its.filter(i=>i.k!=="check"&&!dn(i)&&i.d>=ymd(new Date())).sort((a,b)=>a.d.localeCompare(b.d))[0];
-  return `<button class="pj" data-lp="${p.id}" style="--c:${col(p.id)}" aria-pressed="${shown(p)}" onclick="togP('${p.id}')"><div class="ph">${dotH(p)}<b>${esc(pname(p))}</b></div><div class="bar"><i style="width:${its.length?d/its.length*100:0}%"></i></div><small>${d}/${its.length} mục xong</small><small>${up?MS[up.k]+" tiếp theo: "+fmt(up.d):"Chưa có lịch sắp tới"}</small>${red?'<small style="color:var(--red);font-weight:700">일정 동일</small>':""}</button>`}).join("")}
+  up=its.filter(i=>(i.k==="jong"||i.k==="nap")&&!dn(i)&&i.d>=ymd(new Date())).sort((a,b)=>a.d.localeCompare(b.d))[0];
+  return `<button class="pj" data-lp="${p.id}" style="--c:${col(p.id)}" aria-pressed="${shown(p)}" onclick="togP('${p.id}')"><div class="ph">${dotH(p)}<b>${esc(pname(p))}</b></div><div class="bar"><i style="width:${its.length?d/its.length*100:0}%"></i></div><small>${d}/${its.length} mục xong</small><small>${up?MS[up.k]+" tiếp theo: "+fmt(up.d):"Chưa có lịch 종편 hay 납품"}</small>${red?'<small style="color:var(--red);font-weight:700">일정 동일</small>':""}</button>`}).join("")}
 
 function renderCols(){
  if(curP&&!act().some(p=>p.id===curP))curP=null;
@@ -338,7 +291,7 @@ function renderProj(){
  <label>Trạng thái <select aria-label="Trạng thái dự án" onchange="setP('${p.id}','st',this.value)"><option value="active" selected>Đang làm</option><option value="done">Đã xong, chuyển vào lưu trữ</option></select></label></div>
  <div class="detail" style="margin-top:0"><h3>Thêm vào dự án</h3>${formHTML("pg",false,true)}</div>
  <div class="detail"><h3>Lịch 종편</h3>${jong.map(i=>`<div class="dayh">${fmtW(i.d)} ${cb(i.d)}</div>${row(i,p.id,true)}`).join("")||'<div class="empty">Chưa có lịch 종편.</div>'}</div>
- <div class="detail"><h3>Lịch theo ngày (믹싱, 컨펌, 납품, 체크)</h3>${days.map(d=>`<div class="grp"><h4>${d?fmtW(d):"Chưa có ngày"} ${cb(d)}</h4>${rest.filter(i=>i.d===d).sort(byDone).map(i=>row(i,p.id,true)).join("")}</div>`).join("")||'<div class="empty">Chưa có mục nào.</div>'}</div>`;
+ <div class="detail"><h3>Lịch theo ngày (납품, 체크)</h3>${days.map(d=>`<div class="grp"><h4>${d?fmtW(d):"Chưa có ngày"} ${cb(d)}</h4>${rest.filter(i=>i.d===d).sort(byDone).map(i=>row(i,p.id,true)).join("")}</div>`).join("")||'<div class="empty">Chưa có mục nào.</div>'}</div>`;
  fk("pg")}
 function setP2(id,v){S.projects.find(p=>p.id===id).name=v;save();renderPJ();renderCal()}
 
@@ -352,11 +305,10 @@ function calGo(n){cur.setMonth(cur.getMonth()+n);renderCal()}
 function calToday(){const n=new Date();cur=new Date(n.getFullYear(),n.getMonth(),1);sel=ymd(n);renderCal()}
 function calSel(i){sel=i;addOpen=false;renderCal()}
 function toggleAdd(){addOpen=!addOpen;renderCal();if(addOpen){const e=$("qT");if(e)e.focus()}}
-function cellRow(g){const by={};KO.forEach(k=>by[k]=[]);g.its.forEach(i=>by[i.k].push(i));const c=col(g.p.id);
+function cellRow(g){const by={jong:[],nap:[],check:[]};g.its.forEach(i=>by[i.k].push(i));const c=col(g.p.id);
  const t=k=>{const a=by[k];if(!a.length)return"";return `<i class="t t-${k}${a.some(i=>i.red)?" red":""}${a.every(dn)?" fin":""}" style="--c:${c}">${TL[k]}</i>`};
- return `<div class="pr">${dotH(g.p)}${KO.map(t).join("")}</div>`}
+ return `<div class="pr">${dotH(g.p)}${t("jong")}${t("nap")}${t("check")}</div>`}
 function renderCal(){
- applyTheme();
  const y=cur.getFullYear(),m=cur.getMonth(),today=ymd(new Date()),off=(new Date(y,m,1).getDay()+6)%7;
  $("calTitle").textContent="Tháng "+(m+1)+" năm "+y;
  const start=new Date(y,m,1-off),weeks=Math.ceil((off+new Date(y,m+1,0).getDate())/7);
@@ -365,50 +317,247 @@ function renderCal(){
   h+=`<button class="day${d.getMonth()!==m?" out":""}${iso===today?" today":""}${iso===sel?" sel":""}" onclick="calSel('${iso}')" aria-label="Ngày ${d.getDate()}/${d.getMonth()+1}"><span class="num">${d.getDate()}</span>${g.map(cellRow).join("")}</button>`}
  $("cal").innerHTML=h;
  const g=dayData(sel);
- $("detail").innerHTML=`<h3>${fmtW(sel)}</h3>`+
+ $("detail").innerHTML=`<h3>${new Date(sel+"T00:00").toLocaleDateString("vi-VN",{weekday:"long",day:"2-digit",month:"2-digit",year:"numeric"})}</h3>`+
  (g.map(x=>`<div class="grp"><h4>${dotH(x.p)}${esc(pname(x.p))}<button class="ghost" onclick="openProject('${x.p.id}')">Mở dự án ›</button></h4>${x.its.map(i=>row(i,x.p.id,false)).join("")}</div>`).join("")||'<div class="empty">Ngày này chưa có công việc nào.</div>')+
  `<div style="margin-top:8px">`+(addOpen?formHTML("q",true,false)+`<button class="ghost" onclick="toggleAdd()">Hủy</button>`:`<button class="btn" onclick="toggleAdd()">+ Thêm task</button>`)+`</div>`;
  if(addOpen)fk("q")}
 
-Object.assign(window,{tog,del,edit,saveEdit,fk,fd,sub,setP,setP2,togP,openP,openProject,goCal,addProject,delProj,openSheet,shSet,shRename,closeSheet,shArchive,shDelete,calGo,calToday,calSel,toggleAdd});
+Object.assign(window,{tog,del,edit,ek,saveEdit,fk,fd,sub,setP,setP2,togP,openP,openProject,goCal,addProject,delProj,openSheet,shSet,shRename,closeSheet,shArchive,shDelete,calGo,calToday,calSel,toggleAdd});
 function render(){renderPJ();renderCols();renderCal();renderArch()}
-/* giao diện theo tháng */
-function hex2hsl(x){const r=parseInt(x.slice(1,3),16)/255,g=parseInt(x.slice(3,5),16)/255,b=parseInt(x.slice(5,7),16)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;let h=0,s=0;if(d){s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h*=60}return[h,s,l]}
-function hsl2hex(h,s,l){const a=s*Math.min(l,1-l),f=n=>{const k=(n+h/30)%12;return Math.round((l-a*Math.max(-1,Math.min(k-3,9-k,1)))*255).toString(16).padStart(2,"0")};return"#"+f(0)+f(8)+f(4)}
-const lum=x=>{const c=[1,3,5].map(i=>{const v=parseInt(x.slice(i,i+2),16)/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
-const mq=matchMedia("(prefers-color-scheme: dark)");mq.addEventListener("change",()=>applyTheme());
-const isDark=()=>S.cfg.scheme==="dark"||(S.cfg.scheme==="auto"&&mq.matches);
-function applyTheme(){const mo=S.cfg.follow==="now"?new Date().getMonth():cur.getMonth(),A=PAL[mo],[h,s,l]=hex2hsl(A),dk=isDark(),st=Math.min(s,.4),H=(sa,li)=>hsl2hex(h,sa,li);let v;
- if(dk){const ac=H(Math.min(Math.max(s,.25),.7),Math.min(Math.max(l,.6),.76));v={bg:H(st*.8,.08),surface:H(st*.8,.125),soft:H(st*.75,.18),line:H(st*.7,.26),ink:H(.25,.94),muted:H(.18,.72),accent:ac,"accent-ink":ac,red:"#E27A66",sh:"0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.3)"}}
- else v={bg:H(st,.95),surface:H(st,.985),soft:H(st,.9),line:H(st*.9,.8),ink:H(Math.min(s,.5),.14),muted:H(Math.min(s,.35),.38),accent:A,"accent-ink":H(Math.min(s,.8),Math.min(l,.34)),red:"#B8432F",sh:"0 1px 2px rgba(0,0,0,.07),0 8px 24px rgba(0,0,0,.08)"};
- const L=lum(v.accent);v["on-accent"]=1.05/(L+.05)>=(L+.05)/(lum("#1E1A12")+.05)?"#fff":"#1E1A12";
- const r=document.documentElement;for(const k in v)r.style.setProperty("--"+k,v[k]);r.dataset.theme=dk?"dark":"light";
- const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=v.bg}
-
-/* cài đặt, sao lưu */
-function openSet(){$("stScheme").value=S.cfg.scheme;$("stFollow").value=S.cfg.follow;$("setBg").hidden=false}
-function setCfg(k,v){S.cfg[k]=v;save();renderCal()}
-function exportData(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.download="lich-hau-ky-"+ymd(new Date())+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
-function importData(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!Array.isArray(j.projects))throw 0;
- if(!confirm("Thay toàn bộ dữ liệu hiện tại bằng file sao lưu này?"))return;
- j.projects.forEach(p=>(p.ms||[]).forEach(m=>{m.t=cleanHtml(m.t||"");m.n=cleanHtml(m.n||"")}));
- S=Object.assign({projects:[],hide:[],tasks:[]},j);S.cfg=Object.assign({scheme:"auto",follow:"view"},S.cfg||{});S.fmt=2;save();location.reload()}catch(e){alert("File sao lưu không hợp lệ.")}};r.readAsText(f);inp.value=""}
-
-/* ảnh mở đầu: chia đều số ngày của tháng cho số ảnh (gif giữ nguyên để chuyển động) */
-function wallFor(d){const L=WALL[d.getMonth()+1],n=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();return"wallpaper/"+L[Math.min(L.length-1,Math.floor((d.getDate()-1)*L.length/n))]}
-let spT=[];
-function showSplash(){const sp=$("splash"),q=new URLSearchParams(location.search).get("d"),d=q&&/^\d{4}-\d\d-\d\d$/.test(q)?new Date(q+"T00:00"):new Date(),mi=d.getMonth(),u=wallFor(d),[h,s,l]=hex2hsl(PAL[mi]);
- spT.forEach(clearTimeout);spT=[];sp.hidden=false;sp.classList.remove("out","has");sp.style.backgroundImage="";
- sp.style.setProperty("--sp1",PAL[mi]);sp.style.setProperty("--sp2",hsl2hex(h,s,l*.45));$("spMonth").textContent="Tháng "+(mi+1);
- let done=false,go=false;
- const close=()=>{if(done)return;done=true;spT.forEach(clearTimeout);sp.classList.add("out");setTimeout(()=>{sp.hidden=true},550)};
- const start=gif=>{if(go||done)return;go=true;spT.push(setTimeout(close,gif?5500:2800))};
- sp.onclick=close;
- const im=new Image();im.onload=()=>{if(done)return;sp.style.backgroundImage=`url("${u}")`;sp.classList.add("has");start(/\.gif$/i.test(u))};im.onerror=()=>start(false);im.src=u;
- spT.push(setTimeout(()=>start(false),7000))}
 render();
-showSplash();
+(function(){const m=pad(new Date().getMonth()+1),sp=$("splash"),ex=["jpg","jpeg","png","webp","gif"];let st=false;
+ $("spMonth").textContent="Tháng "+(+m);
+ const go=()=>{if(st)return;st=true;setTimeout(()=>sp.classList.add("out"),2000);setTimeout(()=>sp.remove(),2600)};
+ (function tr(i){if(i>=ex.length){go();return}const im=new Image(),u="wallpaper/"+m+"."+ex[i];im.onload=()=>{sp.style.backgroundImage="url("+u+")";sp.classList.add("has");go()};im.onerror=()=>tr(i+1);im.src=u})(0);
+ setTimeout(go,4000)})();
 if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script>
+<script>
+/* ===== SHOT COUNTING: dữ liệu, giao diện ===== */
+if(!S.sc)S.sc={tasks:[{id:"t_comp",name:"COMP",br:[{id:"b_comp",name:"comp"},{id:"b_rem",name:"remove"}]},{id:"t_matte",name:"MATTE",br:[],special:"matte"},{id:"t_roto",name:"ROTO",br:[]},{id:"t_mm",name:"MM",br:[]}],batches:[],events:[],quarters:[],seq:0};
+const SC=S.sc;SC.tasks.forEach(t=>{t.br=t.br||[]});
+let R,scF={from:"",to:"",hist:false,open:{}},U={},scEd=null,an=null;
+const SCC={"WORK":"#3E6FB0","FINISH":"#5E8A5A","OMIT (후)":"#C5993E","OMIT (전)":"#8D5C2F","ON HOLD":"#7A8794"};
+/*ENGINE-START*/
+const STS=["WORK","FINISH","OMIT (후)","OMIT (전)","ON HOLD"],OTH=STS.slice(1);
+const scT=id=>SC.tasks.find(t=>t.id===id);
+const tName=id=>{const t=scT(id);return t?t.name:"?"};
+const bName=(tid,bid)=>{const t=scT(tid),b=t&&t.br.find(x=>x.id===bid);return b?b.name:""};
+const cellName=(tid,bid)=>tName(tid)+(bid==="_"?"":"/"+bName(tid,bid));
+const K=(t,b)=>t+"|"+b;
+const nId=(c,s)=>{let k=0;for(const x in c.sh)if(c.sh[x].st===s)k++;return k};
+const stat=(c,s)=>s==="WORK"?c.n-OTH.reduce((a,t)=>a+(c.u[t]||0)+nId(c,t),0):(c.u[s]||0)+nId(c,s);
+const unidW=c=>c.n-Object.keys(c.sh).length-OTH.reduce((a,t)=>a+(c.u[t]||0),0);
+function replay(evs){
+ const B={},bad={},from={};
+ const mk=(bid,k)=>{const b=B[bid];return b.items[k]||(b.items[k]={n:0,u:{},ent:{},sh:{}})};
+ const dup=(bid,tid,cd)=>Object.keys(B[bid].items).some(k=>k.startsWith(tid+"|")&&B[bid].items[k].sh[cd]);
+ const step=ev=>{
+  if(ev.type==="add"){const b=B[ev.batchId]||(B[ev.batchId]={total:0,items:{}});b.total+=ev.total||0;for(const k in ev.items)mk(ev.batchId,k).n+=ev.items[k];return null}
+  const b=B[ev.batchId];if(!b)return"Chưa có đợt nhận (ADD) cho ngày này";
+  if(ev.type==="chg"){const seen=new Set();let any=false;
+   for(const bid in ev.parts){const p=ev.parts[bid];if(!p.n)continue;any=true;const c=b.items[K(ev.tid,bid)];
+    if(!c)return"Task/nhánh chưa có trong đợt nhận";
+    if(p.codes.length&&p.codes.length!==p.n)return"Số Shot Code không khớp số lượng ("+cellName(ev.tid,bid)+")";
+    if(ev.status==="WORK"&&!p.codes.length)return"WORK: cần Shot Code (không có gì để thay đổi)";
+    for(const cd of p.codes){if(seen.has(cd)||dup(ev.batchId,ev.tid,cd))return"Shot Code đã ghi nhận: "+cd;seen.add(cd)}
+    if(p.n>unidW(c))return"Vượt số lượng WORK còn lại ("+unidW(c)+") ở "+cellName(ev.tid,bid)}
+   if(!any)return"Chưa nhập số lượng";
+   for(const bid in ev.parts){const p=ev.parts[bid];if(!p.n)continue;const c=b.items[K(ev.tid,bid)];
+    if(p.codes.length)p.codes.forEach(cd=>c.sh[cd]={st:ev.status,link:ev.link||"",omit:ev.omit||"",note:ev.note||"",hist:[{ev:ev.id,from:"WORK",to:ev.status}]});
+    else{c.u[ev.status]=(c.u[ev.status]||0)+p.n;(c.ent[ev.status]=c.ent[ev.status]||[]).push({n:p.n,link:ev.link||"",omit:ev.omit||"",note:ev.note||"",ev:ev.id})}}
+   return null}
+  if(ev.type==="rechg"){if(!ev.moves.length)return"Chưa chọn shot nào";const seen=new Set(),fr=[];
+   for(const m of ev.moves){const c=b.items[K(m.tid,m.bid)],sh=c&&c.sh[m.code],key=K(m.tid,m.bid)+m.code;
+    if(!sh)return"Không tìm thấy Shot Code "+m.code+" ("+cellName(m.tid,m.bid)+")";
+    if(seen.has(key))return"Shot Code chọn trùng: "+m.code;seen.add(key);
+    if(sh.st===ev.to)return m.code+" đã ở trạng thái "+ev.to;fr.push(sh.st)}
+   from[ev.id]=fr;
+   ev.moves.forEach(m=>{const sh=b.items[K(m.tid,m.bid)].sh[m.code];sh.hist.push({ev:ev.id,from:sh.st,to:ev.to});sh.st=ev.to;sh.link=ev.link||"";sh.omit=ev.omit||"";sh.note=ev.note||""});return null}
+  if(ev.type==="assign"){const c=b.items[K(ev.tid,ev.bid)];if(!c)return"Task/nhánh chưa có trong đợt nhận";
+   const pool=ev.status==="WORK"?unidW(c):(c.u[ev.status]||0);
+   if(!ev.codes.length)return"Chưa có Shot Code";if(ev.codes.length>pool)return"Chỉ còn "+pool+" shot chưa định danh ở "+ev.status;
+   for(const cd of ev.codes)if(dup(ev.batchId,ev.tid,cd))return"Shot Code đã ghi nhận: "+cd;
+   ev.codes.forEach(cd=>{let inf={link:"",omit:"",note:""};
+    if(ev.status!=="WORK"){const e=(c.ent[ev.status]||[]).find(x=>x.n>0);if(e){e.n--;inf={link:e.link,omit:e.omit,note:e.note}}c.u[ev.status]--}
+    c.sh[cd]={st:ev.status,...inf,hist:[{ev:ev.id,from:"(chưa định danh)",to:ev.status}]}});return null}
+  return"Loại thao tác không hợp lệ"};
+ for(const ev of evs){const e=step(ev);if(e)bad[ev.id]=e}
+ return{B,bad,from}}
+function agg(b){const r={total:b.total,sts:Object.fromEntries(STS.map(s=>[s,0])),cnt:0,mc:0,tk:{}};
+ for(const k in b.items){const tid=k.split("|")[0],t=scT(tid),c=b.items[k];r.tk[tid]=(r.tk[tid]||0)+c.n;
+  for(const s of STS)r.sts[s]+=stat(c,s);
+  const w=stat(c,"WORK"),f=stat(c,"FINISH");
+  if(t&&t.special==="matte")r.mc+=w+f+stat(c,"OMIT (후)");else r.cnt+=w+f+stat(c,"OMIT (전)")}
+ return r}
+/*ENGINE-END*/
+
+const TYL={add:"ADD",chg:"UPDATE · 변경",rechg:"UPDATE · 재변경",assign:"재변경 · Gán code"};
+const mkEv=o=>({id:"e_"+uid(),seq:++SC.seq,ts:new Date().toISOString(),...o});
+const batchOn=d=>SC.batches.find(b=>b.date===d);
+const ensureBatch=d=>{let b=batchOn(d);if(!b){b={id:"bt_"+uid(),date:d};SC.batches.push(b)}return b};
+const bDate=id=>{const b=SC.batches.find(x=>x.id===id);return b?b.date:""};
+const parseRaw=v=>(v||"").toUpperCase().split(/[\s,;]+/).filter(Boolean);
+const fbr=(t,ev)=>{let l=t.br.filter(b=>!b.hide||(ev&&ev.items[K(t.id,b.id)]));if(ev&&ev.items[K(t.id,"_")]&&t.br.length)l=[{id:"_",name:""},...l];return l.length?l:[{id:"_",name:""}]};
+const fts=d=>new Date(d).toLocaleString("vi-VN");
+function scOpen(h){if(h!==undefined)$("scmb").innerHTML=h;$("scm").hidden=false}
+function scClose(){$("scm").hidden=true;scEd=null;an=null}
+function grab(){document.querySelectorAll("#scmb input[id],#scmb select[id],#scmb textarea[id]").forEach(e=>{U[e.id]=e.type==="checkbox"?e.checked:e.value})}
+function restore(){for(const k in U){const e=document.getElementById(k);if(!e)continue;if(e.type==="checkbox")e.checked=!!U[k];else e.value=U[k]}}
+const errS=m=>{const e=$("scErr");if(e)e.textContent=m};
+
+/* ---- trang chính ---- */
+function evSum(e){const d=fmt(bDate(e.batchId))||"?";
+ if(e.type==="add"){const tk={};for(const k in e.items){const[t,b]=k.split("|");(tk[t]=tk[t]||[]).push([b,e.items[k]])}
+  return d+" · 총 "+e.total+(Object.keys(tk).length?" · ":"")+Object.keys(tk).map(t=>tName(t)+" "+tk[t].reduce((a,x)=>a+x[1],0)+(tk[t].length>1||tk[t][0][0]!=="_"?" ("+tk[t].map(x=>bName(t,x[0])+" "+x[1]).join(", ")+")":"")).join(", ")}
+ if(e.type==="chg")return d+" · "+e.status+" · "+tName(e.tid)+": "+Object.keys(e.parts).filter(b=>e.parts[b].n).map(b=>(b==="_"?"":bName(e.tid,b)+" ")+e.parts[b].n).join(", ");
+ if(e.type==="rechg")return d+" · "+e.moves.map(m=>m.code).join(", ")+" → "+e.to;
+ return d+" · Gán "+e.codes.join(", ")+" ("+cellName(e.tid,e.bid)+" · "+e.status+")"}
+function stH(c,s){const v=stat(c,s),ids=Object.keys(c.sh).filter(k=>c.sh[k].st===s),un=s==="WORK"?0:(c.u[s]||0),en=(c.ent[s]||[]).filter(e=>e.n>0);
+ const inf=x=>[x.link&&"Link: "+esc(x.link),x.omit&&"Ngày Omit: "+fmt(x.omit),x.note&&"Note: "+esc(x.note)].filter(Boolean).join(" · ");
+ return `<div class="sr${v?"":" z"}"><span class="sn" style="--c:${SCC[s]}">${s}</span><b>${v}</b>`+((ids.length||un)?`<div class="sd">`+ids.map(k=>`<div><code>${esc(k)}</code> ${inf(c.sh[k])}</div>`).join("")+(un?`<div>${un} shot chưa định danh</div>`+en.map(e=>`<div class="ln">${e.n} shot${inf(e)?" · "+inf(e):""}</div>`).join(""):"")+`</div>`:"")+`</div>`}
+function detH(bid){const b=R.B[bid],by={};Object.keys(b.items).forEach(k=>{const[t,br]=k.split("|");(by[t]=by[t]||[]).push([br,b.items[k]])});
+ const ord=SC.tasks.map(t=>t.id).filter(t=>by[t]);Object.keys(by).forEach(t=>{if(!ord.includes(t))ord.push(t)});
+ return ord.map(tid=>{const t=scT(tid),arr=by[tid].sort((x,y)=>(t?t.br.findIndex(q=>q.id===x[0]):0)-(t?t.br.findIndex(q=>q.id===y[0]):0)),tot=arr.reduce((a,x)=>a+x[1].n,0);
+  return `<div class="dt"><h4>${esc(tName(tid))} <span class="tag">tổng ${tot}</span></h4>`+arr.map(([br,c])=>`<div class="dbr">${br==="_"?"":`<div class="bn">${esc(bName(tid,br))} <span class="tag">${c.n}</span></div>`}`+STS.map(s=>stH(c,s)).join("")+`</div>`).join("")+`</div>`}).join("")}
+const aggH=a=>`<div class="chs">${STS.map(s=>`<span class="chp" style="--c:${SCC[s]}">${s} <b>${a.sts[s]}</b></span>`).join("")}</div><div class="cnts"><span class="cn">COUNTING <b>${a.cnt}</b></span><span class="cn mt">MATTE COUNTING <b>${a.mc}</b></span></div>`;
+function renderSC(){
+ R=replay(SC.events);
+ const inR=d=>(!scF.from||d>=scF.from)&&(!scF.to||d<=scF.to);
+ const bl=SC.batches.filter(b=>R.B[b.id]&&inR(b.date)).sort((a,b)=>b.date.localeCompare(a.date));
+ const badN=Object.keys(R.bad).length;
+ let h=`<div class="sct"><button class="btn" onclick="scAdd()">+ ADD</button><button class="btn" onclick="scUpd()" aria-label="UPDATE">↻ UPDATE</button><button class="ghost${scF.hist?" ok":""}" onclick="scF.hist=!scF.hist;renderSC()">History / 기록</button><button class="ghost" onclick="scCfg()">⚙ Cài đặt</button></div>
+ <div class="add"><label>Từ ngày <input type="date" value="${scF.from}" onchange="scF.from=this.value;renderSC()"></label><label>đến ngày <input type="date" value="${scF.to}" onchange="scF.to=this.value;renderSC()"></label>${scF.from||scF.to?`<button class="ghost" onclick="scF.from=scF.to='';renderSC()">Xóa lọc</button>`:""}</div>`;
+ if(badN)h+=`<div class="err">Có ${badN} thao tác không còn hiệu lực (không tính vào số liệu). Xem trong History / 기록.</div>`;
+ if(scF.hist){const L=SC.events.filter(e=>inR(bDate(e.batchId))).slice().reverse();
+  h+=`<div class="detail"><h3>History / 기록</h3>`+(L.map(e=>`<div class="ev${R.bad[e.id]?" red":""}"><div class="r"><span><span class="tag" style="margin:0">${TYL[e.type]}</span> <small>${fts(e.ts)}${e.edited?" · đã sửa":""}</small></span><span class="acts"><button class="ghost" onclick="scView('${e.id}')">View</button><button class="ghost" onclick="scEdit('${e.id}')">Edit</button><button class="ghost" onclick="scDel('${e.id}')">Delete</button></span></div><div>${esc(evSum(e))}</div>${R.bad[e.id]?`<div class="err" style="margin:4px 0 0">Không còn hiệu lực: ${esc(R.bad[e.id])}</div>`:""}</div>`).join("")||'<div class="empty">Chưa có thao tác nào.</div>')+`</div>`}
+ else{
+  if(SC.quarters.length)h+=`<div class="detail" style="margin-top:0"><h3>Tổng hợp theo quý</h3>`+SC.quarters.map(q=>{const a={total:0,sts:Object.fromEntries(STS.map(s=>[s,0])),cnt:0,mc:0,tk:{}};
+   SC.batches.filter(b=>R.B[b.id]&&b.date>=q.start&&b.date<=q.end).forEach(b=>{const x=agg(R.B[b.id]);a.total+=x.total;a.cnt+=x.cnt;a.mc+=x.mc;STS.forEach(s=>a.sts[s]+=x.sts[s]);for(const t in x.tk)a.tk[t]=(a.tk[t]||0)+x.tk[t]});
+   return `<div class="ev"><b>${esc(q.name)}</b> <span class="tag">${fmt(q.start)} – ${fmt(q.end)}</span><div>Tổng nhận: <b>${a.total}</b> · ${Object.keys(a.tk).map(t=>esc(tName(t))+" "+a.tk[t]).join(", ")||"chưa có Task"}</div>${aggH(a)}</div>`}).join("")+`</div>`;
+  h+=bl.map(b=>{const a=agg(R.B[b.id]),o=scF.open[b.id],oq=SC.quarters.length&&!SC.quarters.some(q=>b.date>=q.start&&b.date<=q.end);
+   return `<div class="bc"><div class="bh"><div class="bt"><span>입고 날짜 ${fmt(b.date)}</span><b>총 ${a.total}</b>${oq?'<span class="tag">Ngoài quý</span>':""}</div><button class="ghost" aria-expanded="${!!o}" onclick="scF.open['${b.id}']=!scF.open['${b.id}'];renderSC()">${o?"▲ Thu gọn":"▼ Mở rộng"}</button></div>${aggH(a)}${o?`<div class="dd">${detH(b.id)}</div>`:""}</div>`}).join("")||'<div class="empty">Chưa có đợt nhận nào. Bấm + ADD để thêm đợt nhận đầu tiên.</div>'}
+ $("sc").innerHTML=h}
+
+/* ---- commit có kiểm tra phụ thuộc ---- */
+function scCommit(list,ids,err){const R2=replay(list);
+ for(const i of ids)if(R2.bad[i]){if(err)err(R2.bad[i]);return false}
+ const nb=Object.keys(R2.bad).filter(i=>!R.bad[i]&&!ids.includes(i));
+ if(nb.length){const byId={};SC.events.forEach(e=>byId[e.id]=e);
+  if(!confirm("Thay đổi này làm "+nb.length+" thao tác khác không còn hợp lệ:\n"+nb.map(i=>"• "+TYL[byId[i].type]+" — "+evSum(byId[i])+"\n   ("+R2.bad[i]+")").join("\n")+"\n\nCác thao tác này vẫn được giữ trong History nhưng bị đánh dấu không còn hiệu lực và không tính vào số liệu. Tiếp tục?"))return false}
+ SC.events=list;save();scClose();renderSC();return true}
+function scDel(id){const e=SC.events.find(x=>x.id===id);
+ if(!confirm("Xóa thao tác này?\n"+TYL[e.type]+" — "+evSum(e)+"\n\nẢnh hưởng của thao tác sẽ được hoàn nguyên và toàn bộ số liệu được tính lại."))return;
+ scCommit(SC.events.filter(x=>x.id!==id),[],null)}
+function scView(id){const e=SC.events.find(x=>x.id===id),kv=(k,v)=>v?`<div><b>${k}:</b> ${esc(v)}</div>`:"";
+ let h=`<h3>${TYL[e.type]}</h3>`+kv("ID",e.id)+kv("Thời gian",fts(e.ts))+kv("Đã sửa",e.edited?fts(e.edited):"")+kv("입고 날짜",fmt(bDate(e.batchId)));
+ if(R.bad[id])h+=`<div class="err">Không còn hiệu lực: ${esc(R.bad[id])}</div>`;
+ if(e.type==="add"){h+=kv("총",String(e.total));for(const k in e.items)h+=kv(cellName(...k.split("|")),String(e.items[k]))}
+ if(e.type==="chg"){h+=kv("Status","WORK → "+e.status)+kv("Task",tName(e.tid));for(const b in e.parts){const p=e.parts[b];if(p.n)h+=kv(cellName(e.tid,b),p.n+" shot"+(p.codes.length?" · "+p.codes.join(", "):" · chưa định danh"))}}
+ if(e.type==="rechg"){const fr=R.from[id]||[];e.moves.forEach((m,i)=>h+=kv(m.code+" ("+cellName(m.tid,m.bid)+")",(fr[i]||"?")+" → "+e.to))}
+ if(e.type==="assign")h+=kv("Task",cellName(e.tid,e.bid))+kv("Status",e.status)+kv("Shot Code",e.codes.join(", "));
+ h+=kv("Link",e.link)+kv("Ngày Omit",fmt(e.omit))+kv("Note",e.note)+`<div class="acts" style="margin-top:14px"><button class="btn" onclick="scClose()">Đóng</button></div>`;scOpen(h)}
+function scEdit(id){const e=SC.events.find(x=>x.id===id);if(e.type==="add")scAdd(e);else if(e.type==="assign")alert("Lần gán Shot Code không sửa trực tiếp. Hãy Delete rồi gán lại.");else scUpd(e)}
+
+/* ---- ADD ---- */
+function taskRowH(t,ev){const bl=fbr(t,ev),on=ev&&bl.some(b=>ev.items[K(t.id,b.id)]);
+ return `<div class="ev"><label class="chk"><input type="checkbox" id="aC_${t.id}" ${on?"checked":""} onchange="document.getElementById('aR_${t.id}').hidden=!this.checked"> <b>${esc(t.name)}</b></label><div id="aR_${t.id}" class="add" style="margin:6px 0 0" ${on?"":"hidden"}>${bl.map(b=>`<label>${esc(b.name||"Số lượng")} <input type="number" min="0" id="aN_${t.id}_${b.id}" value="${ev&&ev.items[K(t.id,b.id)]||""}" style="width:90px" oninput="aSum('${t.id}')"></label>`).join("")}${bl.length>1?`<span class="tag" id="aS_${t.id}"></span>`:""}</div></div>`}
+function aSum(tid){const o=document.getElementById("aS_"+tid);if(!o)return;let s=0;document.querySelectorAll("#aR_"+tid+" input").forEach(e=>s+=Math.floor(+e.value||0));o.textContent="Tổng "+tName(tid)+": "+s}
+function scAdd(ev){const b=ev&&SC.batches.find(x=>x.id===ev.batchId);scEd=ev||null;
+ scOpen(`<h3>${ev?"Sửa ADD":"+ ADD · Thêm đợt nhận shot"}</h3><div class="add"><label>입고 날짜 <input type="date" id="aD" value="${b?b.date:""}"></label><label>총 <input type="number" min="0" id="aT" value="${ev?ev.total:""}" style="width:90px"></label></div>`+
+ SC.tasks.filter(t=>!t.hide||(ev&&fbr(t,ev).some(x=>ev.items[K(t.id,x.id)]))).map(t=>taskRowH(t,ev)).join("")+
+ `<div class="err" id="scErr"></div><div class="acts"><button class="btn" onclick="scAddSave()">Lưu</button><button class="ghost" onclick="scClose()">Hủy</button></div>`);
+ SC.tasks.forEach(t=>aSum(t.id))}
+function scAddSave(){const d=$("aD").value,total=Math.floor(+$("aT").value||0);if(!d)return errS("Chọn 입고 날짜");
+ const items={};SC.tasks.forEach(t=>{const cb=$("aC_"+t.id);if(!cb||!cb.checked)return;fbr(t,scEd).forEach(b=>{const el=$("aN_"+t.id+"_"+b.id),n=Math.floor(+(el&&el.value)||0);if(n>0)items[K(t.id,b.id)]=n})});
+ if(!total&&!Object.keys(items).length)return errS("Nhập 총 hoặc số lượng của ít nhất một Task");
+ const o={batchId:ensureBatch(d).id,type:"add",total,items};
+ if(scEd){const ne={...o,id:scEd.id,seq:scEd.seq,ts:scEd.ts,edited:new Date().toISOString()};scCommit(SC.events.map(e=>e.id===scEd.id?ne:e),[ne.id],errS)}
+ else{const ne=mkEv(o);scCommit([...SC.events,ne],[ne.id],errS)}}
+
+/* ---- UPDATE ---- */
+const baseB=()=>scEd?replay(SC.events.filter(e=>e.seq<scEd.seq)).B:R.B;
+function fieldsH(s){let h="";if(s==="OMIT (후)")h+=`<input id="uL" placeholder="Link đã gửi (không bắt buộc)">`;
+ if(s==="OMIT (후)"||s==="OMIT (전)")h+=`<label>Ngày Omit * <input type="date" id="uO"></label>`;
+ return (h?`<div class="add">${h}</div>`:"")+`<textarea id="uN" rows="2" placeholder="Note (không bắt buộc, Enter để xuống dòng)"></textarea>`}
+function chgH(B,bt){const items=B[bt.id].items,tids=[...new Set(Object.keys(items).map(k=>k.split("|")[0]))];
+ let h=`<div class="add"><label>Status <select id="uS" onchange="scRe(1)"><option value="">— chọn —</option>${STS.map(s=>`<option>${s}</option>`).join("")}</select></label></div>`;
+ if(!U.uS)return h;
+ h+=`<div class="add"><label>Task <select id="uT" onchange="scRe(1)"><option value="">— chọn —</option>${tids.map(t=>`<option value="${t}">${esc(tName(t))}</option>`).join("")}</select></label></div>`;
+ if(!U.uT||!tids.includes(U.uT))return h;
+ const keys=Object.keys(items).filter(k=>k.startsWith(U.uT+"|")),multi=keys.length>1;
+ if(multi)h+=`<div class="add"><label>Tổng số lượng <input type="number" min="0" id="uQ" oninput="scSum()" style="width:90px"></label><span class="red" id="uQs"></span></div>`;
+ h+=keys.map(k=>{const bid=k.split("|")[1],c=items[k];return `<div class="ev"><b>${esc(cellName(U.uT,bid))}</b> <span class="tag">WORK chưa định danh: ${unidW(c)}</span><div class="add" style="margin:6px 0"><label>${multi?esc(bName(U.uT,bid)):"Số lượng"} <input type="number" min="0" id="uB_${bid}" oninput="scSum()" style="width:90px"></label></div><textarea id="uC_${bid}" rows="2" placeholder="Shot Code (mỗi dòng 1 mã, không bắt buộc)"></textarea></div>`}).join("");
+ return h+fieldsH(U.uS)}
+function pools(B,bt){const o=[];for(const k in B[bt.id].items){const c=B[bt.id].items[k],[t,b]=k.split("|");STS.forEach(s=>{const p=s==="WORK"?unidW(c):(c.u[s]||0);if(p>0)o.push({v:t+"|"+b+"|"+s,t:cellName(t,b)+" · "+s+" · còn "+p+" chưa định danh"})})}return o}
+function rechgH(B,bt){let h=`<textarea id="uK" rows="3" placeholder="Nhập Shot Code (mỗi dòng 1 mã hoặc cách nhau bằng dấu phẩy)"></textarea><div class="add"><button class="ghost ok" onclick="scCheck()">Kiểm tra Shot Code</button></div>`;
+ if(!an)return h;
+ h+=an.map((a,i)=>a.f.length?`<div class="ev"><b>${esc(a.code)}</b>`+a.f.map((f,j)=>`<label class="chk"><input type="checkbox" id="rM_${i}_${j}"> ${esc(cellName(f.tid,f.bid))} · hiện tại: <b>${f.st}</b></label>`).join("")+`</div>`:
+  `<div class="ev"><b>${esc(a.code)}</b> <span class="tag red">Chưa có trong dữ liệu</span>${scEd?"":`<label class="chk">Gán cho shot chưa định danh: <select id="rA_${i}"><option value="">— bỏ qua mã này —</option>${pools(B,bt).map(p=>`<option value="${p.v}">${esc(p.t)}</option>`).join("")}</select></label>`}</div>`).join("");
+ h+=`<div class="add"><label>Chuyển đến <select id="uS" onchange="scRe(1)"><option value="">— chọn —</option>${STS.map(s=>`<option>${s}</option>`).join("")}</select></label></div>`;
+ return h+(U.uS?fieldsH(U.uS):"")}
+function updH(){const d=U.uD||"",B=baseB(),bt=d&&SC.batches.find(b=>b.date===d&&B[b.id]);
+ let h=`<h3>${scEd?"Sửa UPDATE":"UPDATE · Cập nhật trạng thái"}</h3><div class="add"><label>입고 날짜 <input type="date" id="uD" onchange="an=null;scRe(1)" ${scEd?"disabled":""}></label></div>`;
+ if(d&&!bt)h+=`<div class="err">Không có đợt nhận ngày ${fmt(d)}. Hãy dùng + ADD trước.</div>`;
+ let M="";if(bt){M=U.uM||"";h+=`<div class="add"><label>Tác vụ <select id="uM" onchange="an=null;scRe(1)" ${scEd?"disabled":""}><option value="">— chọn —</option><option value="chg">변경</option><option value="rechg">재변경</option></select></label></div>`;
+  if(M==="chg")h+=chgH(B,bt);else if(M==="rechg")h+=rechgH(B,bt)}
+ return h+`<div class="err" id="scErr"></div><div class="acts"><button class="btn" onclick="scUpSave()" ${M?"":"disabled"}>Lưu</button><button class="ghost" onclick="scClose()">Hủy</button></div>`}
+function scRe(g){if(g)grab();$("scmb").innerHTML=updH();restore();scSum();scOpen()}
+function scSum(){const q=$("uQ"),o=$("uQs");if(!q||!o)return;let s=0;document.querySelectorAll('#scmb [id^="uB_"]').forEach(e=>s+=Math.floor(+e.value||0));const t=Math.floor(+q.value||0);o.textContent="Phân chia: "+s+" / "+t;o.className=s===t?"ok":"red"}
+function scAn(text,B){const bt=SC.batches.find(b=>b.date===U.uD&&B[b.id]);return[...new Set(parseRaw(text))].map(code=>({code,f:Object.keys(B[bt.id].items).filter(k=>B[bt.id].items[k].sh[code]).map(k=>({tid:k.split("|")[0],bid:k.split("|")[1],st:B[bt.id].items[k].sh[code].st}))}))}
+function scCheck(){grab();if(!(U.uK||"").trim())return errS("Nhập ít nhất một Shot Code");an=scAn(U.uK,baseB());for(const k in U)if(/^r[MA]_/.test(k))delete U[k];an.forEach((a,i)=>{if(a.f.length===1)U["rM_"+i+"_0"]=true});scRe()}
+function scUpd(ev){scEd=ev||null;U={};an=null;
+ if(ev){U.uD=bDate(ev.batchId);U.uL=ev.link||"";U.uO=ev.omit||"";U.uN=ev.note||"";
+  if(ev.type==="chg"){U.uM="chg";U.uS=ev.status;U.uT=ev.tid;let q=0;for(const b in ev.parts){U["uB_"+b]=ev.parts[b].n||"";U["uC_"+b]=ev.parts[b].codes.join("\n");q+=ev.parts[b].n||0}U.uQ=q||""}
+  else{U.uM="rechg";U.uS=ev.to;U.uK=ev.moves.map(m=>m.code).join("\n");an=scAn(U.uK,baseB());an.forEach((a,i)=>a.f.forEach((f,j)=>{U["rM_"+i+"_"+j]=ev.moves.some(m=>m.code===a.code&&m.tid===f.tid&&m.bid===f.bid)}))}}
+ scRe()}
+function scUpSave(){grab();const B=baseB(),bt=SC.batches.find(b=>b.date===U.uD&&B[b.id]);if(!bt)return errS("Chưa chọn đợt nhận");
+ const o={batchId:bt.id,link:U.uL||"",omit:U.uO||"",note:(U.uN||"").trim()};
+ if((U.uS==="OMIT (후)"||U.uS==="OMIT (전)")&&!U.uO)return errS("Ngày Omit là bắt buộc");
+ let evs=[];
+ if(U.uM==="chg"){if(!U.uS||!U.uT)return errS("Chọn Status và Task");
+  const keys=Object.keys(B[bt.id].items).filter(k=>k.startsWith(U.uT+"|")),parts={};let sum=0;
+  for(const k of keys){const bid=k.split("|")[1],n=Math.floor(+U["uB_"+bid]||0),raw=parseRaw(U["uC_"+bid]),codes=[...new Set(raw)];
+   if(raw.length!==codes.length)return errS("Shot Code bị trùng trong danh sách ("+cellName(U.uT,bid)+")");
+   if(codes.length&&codes.length!==n)return errS("Số Shot Code ("+codes.length+") phải bằng số lượng ("+n+") ở "+cellName(U.uT,bid));
+   parts[bid]={n,codes};sum+=n}
+  if(keys.length>1&&sum!==Math.floor(+U.uQ||0))return errS("Tổng phân chia ("+sum+") phải bằng tổng số lượng ("+(Math.floor(+U.uQ||0))+")");
+  if(!sum)return errS("Chưa nhập số lượng");
+  evs=[{...o,type:"chg",status:U.uS,tid:U.uT,parts}]}
+ else if(U.uM==="rechg"){if(!an)return errS("Hãy bấm Kiểm tra Shot Code trước");if(!U.uS)return errS("Chọn trạng thái muốn chuyển đến");
+  const moves=[],asg={},skip=[];
+  an.forEach((a,i)=>{if(a.f.length)a.f.forEach((f,j)=>{if(U["rM_"+i+"_"+j])moves.push({tid:f.tid,bid:f.bid,code:a.code})});
+   else{const v=U["rA_"+i];if(v){const[t,b,s]=v.split("|");(asg[v]=asg[v]||{batchId:bt.id,type:"assign",tid:t,bid:b,status:s,codes:[]}).codes.push(a.code);moves.push({tid:t,bid:b,code:a.code})}else skip.push(a.code)}});
+  if(!moves.length)return errS("Không có shot hợp lệ để chuyển");
+  if(skip.length&&!confirm("Các mã sau không có trong dữ liệu và sẽ bị bỏ qua:\n"+skip.join(", ")+"\n\nTiếp tục với các mã còn lại?"))return;
+  evs=[...Object.values(asg),{...o,type:"rechg",moves,to:U.uS}]}
+ else return errS("Chọn tác vụ");
+ if(scEd){const ne={...evs[0],id:scEd.id,seq:scEd.seq,ts:scEd.ts,edited:new Date().toISOString()};scCommit(SC.events.map(e=>e.id===scEd.id?ne:e),[ne.id],errS)}
+ else{const ne=evs.map(mkEv);scCommit([...SC.events,...ne],ne.map(e=>e.id),errS)}}
+
+/* ---- Cài đặt ---- */
+const scUsed=(tid,bid)=>SC.events.some(e=>(e.type==="add"&&Object.keys(e.items).some(k=>k.startsWith(tid+"|")&&(!bid||k.endsWith("|"+bid))))||((e.type==="chg"||e.type==="assign")&&e.tid===tid&&(!bid||(e.type==="chg"?e.parts[bid]&&e.parts[bid].n:e.bid===bid)))||(e.type==="rechg"&&e.moves.some(m=>m.tid===tid&&(!bid||m.bid===bid))));
+function scCfg(){let h=`<h3>Cài đặt Shot Counting</h3><h4>Task và nhánh nhỏ</h4><p class="sub" style="margin:0 0 8px">Tên Task tự chuyển IN HOA, nhánh nhỏ chữ thường. Xóa Task hoặc nhánh đã có dữ liệu chỉ ẩn khỏi form, dữ liệu và lịch sử được giữ nguyên.</p>`;
+ SC.tasks.forEach(t=>{h+=`<div class="ev${t.hide?" fin":""}"><div class="add" style="margin:0"><button class="ghost" onclick="scMv('${t.id}',-1)" aria-label="Lên">▲</button><button class="ghost" onclick="scMv('${t.id}',1)" aria-label="Xuống">▼</button><input value="${esc(t.name)}" onchange="scRn('${t.id}','',this.value)" aria-label="Tên Task" style="font-weight:700;flex:1"><button class="ghost" onclick="scDelT('${t.id}')">${t.hide?"Hiện lại":"Xóa"}</button></div><div class="add" style="margin:6px 0 0">${t.br.map(b=>`<span class="brc${b.hide?" fin":""}"><button class="ghost" onclick="scMv('${t.id}',-1,'${b.id}')">◀</button><input value="${esc(b.name)}" onchange="scRn('${t.id}','${b.id}',this.value)" style="width:90px"><button class="ghost" onclick="scMv('${t.id}',1,'${b.id}')">▶</button><button class="ghost" onclick="scDelB('${t.id}','${b.id}')">${b.hide?"Hiện":"✕"}</button></span>`).join("")}<input id="nb_${t.id}" placeholder="+ nhánh nhỏ" style="width:110px"><button class="ghost" onclick="scAddB('${t.id}')">Thêm nhánh</button></div></div>`});
+ h+=`<div class="add"><input id="nt" placeholder="Tên Task mới"><button class="btn" onclick="scAddT()">Thêm Task</button></div><h4>Quý</h4><p class="sub" style="margin:0 0 8px">Tự đặt khoảng ngày của từng quý. Đợt nhận ngoài mọi quý sẽ không được cộng vào quý nào.</p>`;
+ SC.quarters.forEach(q=>{h+=`<div class="add"><input value="${esc(q.name)}" onchange="scQ('${q.id}','name',this.value)" style="width:90px"><input type="date" value="${q.start}" onchange="scQ('${q.id}','start',this.value)"><input type="date" value="${q.end}" onchange="scQ('${q.id}','end',this.value)"><button class="ghost" onclick="scQDel('${q.id}')">Xóa</button></div>`});
+ h+=`<div class="add"><input id="qn" placeholder="Tên quý, ví dụ Q1" style="width:110px"><input type="date" id="qs"><input type="date" id="qe"><button class="btn" onclick="scQAdd()">Thêm quý</button></div><h4>Sao lưu</h4><div class="add"><button class="ghost ok" onclick="scExport()">Xuất dữ liệu (JSON)</button><label class="ghost ok" style="cursor:pointer">Nhập dữ liệu<input type="file" accept="application/json,.json" hidden onchange="scImport(this)"></label></div><div class="acts" style="margin-top:14px"><button class="btn" onclick="scClose()">Xong</button></div>`;
+ scOpen(h)}
+const scAfter=()=>{save();scCfg();renderSC()};
+function scRn(tid,bid,v){v=v.trim();if(!v)return scCfg();const t=scT(tid);if(bid)t.br.find(b=>b.id===bid).name=v.toLowerCase();else t.name=v.toUpperCase();scAfter()}
+function scMv(tid,d,bid){const a=bid?scT(tid).br:SC.tasks,i=a.findIndex(x=>x.id===(bid||tid)),j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];scAfter()}
+function scDelT(tid){const t=scT(tid);if(t.hide){t.hide=false}else if(scUsed(tid)){if(!confirm("Task "+t.name+" đã có dữ liệu. Chỉ ẩn khỏi form Add/Update, dữ liệu và lịch sử được giữ nguyên. Tiếp tục?"))return;t.hide=true}else SC.tasks=SC.tasks.filter(x=>x.id!==tid);scAfter()}
+function scDelB(tid,bid){const t=scT(tid),b=t.br.find(x=>x.id===bid);if(b.hide){b.hide=false}else if(scUsed(tid,bid)){if(!confirm("Nhánh "+b.name+" đã có dữ liệu. Chỉ ẩn khỏi form, dữ liệu và lịch sử được giữ nguyên. Tiếp tục?"))return;b.hide=true}else t.br=t.br.filter(x=>x.id!==bid);scAfter()}
+function scAddT(){const v=$("nt").value.trim().toUpperCase();if(!v)return;SC.tasks.push({id:"t_"+uid(),name:v,br:[]});scAfter()}
+function scAddB(tid){const v=$("nb_"+tid).value.trim().toLowerCase();if(!v)return;scT(tid).br.push({id:"b_"+uid(),name:v});scAfter()}
+function scQ(id,k,v){SC.quarters.find(q=>q.id===id)[k]=v;scAfter()}
+function scQDel(id){SC.quarters=SC.quarters.filter(q=>q.id!==id);scAfter()}
+function scQAdd(){const n=$("qn").value.trim(),s=$("qs").value,e=$("qe").value;if(!n||!s||!e||e<s)return alert("Nhập tên quý, ngày bắt đầu và ngày kết thúc (kết thúc không trước bắt đầu).");SC.quarters.push({id:"q_"+uid(),name:n,start:s,end:e});scAfter()}
+function scExport(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.download="lich-hau-ky-backup-"+ymd(new Date())+".json";document.body.appendChild(a);a.click();a.remove()}
+function scImport(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!j||!j.projects)throw 0;if(!confirm("Nhập dữ liệu sẽ THAY THẾ toàn bộ dữ liệu hiện tại của app. Nên xuất sao lưu trước. Tiếp tục?"))return;localStorage.setItem(KEY,r.result);location.reload()}catch(e){alert("File không đúng định dạng sao lưu của app.")}};r.readAsText(f)}
+Object.assign(window,{scAdd,scUpd,scCfg,scClose,scView,scEdit,scDel,scAddSave,scUpSave,scRe,scSum,scCheck,aSum,scRn,scMv,scDelT,scDelB,scAddT,scAddB,scQ,scQDel,scQAdd,scExport,scImport,renderSC});
+renderSC();
+
 </script>
 </body>
 </html>
